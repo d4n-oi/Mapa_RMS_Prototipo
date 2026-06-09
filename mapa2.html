@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filtro escolas - RMS</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="data/dados_rms.js"></script>
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Mapa educacional</h2>
+
+        <div class="menu_filtros">
+            <button onclick="controladorFiltros('Todas')">Ver todas</button>
+            <button onclick="controladorFiltros('Sorocaba')">Apenas Sorocaba</button>
+            <button onclick="controladorFiltros('Votorantim')">Apenas Votorantim</button>
+            <button onclick="controladorFiltros('Itu')">Apenas Itu</button>
+            <button onclick="controladorFiltros('Estadual')">Apenas Públicas</button>
+            <button onclick="controladorFiltros('Privada')">Apenas Privadas</button>
+        </div>
+
+        <div id="map"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="data/escolas_dados.js"></script>
+    <script>
+        const limitesRegiao = [
+            [-24.20, -48.30], 
+            [-22.80, -46.80]
+        ];
+        const map = L.map('map', {
+            center: [-23.5015, -47.4521],
+            zoom: 10,
+            minZoom: 9,
+            maxZoom: 18,
+            maxBounds: limitesRegiao,
+            maxBoundsViscosity: 1.0
+        });
+       
+        L.tileLayer('https://api.maptiler.com/maps/streets-v4-dark/{z}/{x}/{y}.png?key=NlgBa2q2TpqdHbIxpZMi', {
+            attribution: '&copy; <a href="https://www.maptiler.com/copyright/">MapTiler</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 20
+        }).addTo(map);
+
+        L.geoJSON(contornoSorocaba, {
+            style: {
+                    color: "#00b4d8",       // Cor da linha da borda de Sorocaba
+                    weight: 3,
+                    opacity: 0.8,              // Espessura da linha
+                    fillColor: "#91dcff",
+                    fillOpacity: 0.08        // O quão escuro vai ficar o redor (50%)
+            }
+        }).addTo(map);
+
+        const camadaMarcadores = L.layerGroup().addTo(map);
+
+        function desenharMarcadores(dadosParaExibir){
+            camadaMarcadores.clearLayers();
+
+            dadosParaExibir.forEach(escola => {
+                const marker = L.marker([escola.lat, escola.lng]);
+
+                //é crase ` 
+                marker.bindPopup(`
+                <strong style="color: #2b6cb0;">${escola.nome}</strong><br>
+                <b>Município:</b> ${escola.municipio}<br>
+                <b>Rede:</b> ${escola.rede}
+                `);
+
+                camadaMarcadores.addLayer(marker);
+            });
+        }
+
+        function controladorFiltros(criterio){
+            let dadosFiltrados = [];
+
+            if (criterio === 'Todas'){
+                dadosFiltrados = listaEscolas;
+            }else if(criterio === 'Estadual' || criterio === 'Privada'){
+                dadosFiltrados = listaEscolas.filter(escola => escola.rede === criterio)
+            }else{
+                dadosFiltrados = listaEscolas.filter(escola => escola.municipio === criterio)
+            }
+
+            desenharMarcadores(dadosFiltrados)
+        }
+
+        controladorFiltros('Todas');
+
+    </script>
+    
+</body>
+</html>

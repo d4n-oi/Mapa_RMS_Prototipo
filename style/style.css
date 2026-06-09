@@ -1,0 +1,58 @@
+body{
+    font-family: sans-serif;
+    background: #f4f6f9;
+    padding: 20px;
+}
+
+.container{
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.menu-filtros {
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+button{
+    padding: 10px 15px;
+    border: none;
+    background: #2b6cb0;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+butto:hover {background: #2c5282;}
+
+butto.ativo {background: #1a202c;}
+
+#map{
+    height: 450px;
+    width: 100%;
+    border-radius: 6px;
+}
+
+.leaflet-popup-content-wrapper {
+            border-radius: 8px;
+            padding: 4px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+        .popup-titulo {
+            font-weight: bold;
+            color: #2b6cb0;
+            margin: 0 0 6px 0;
+            font-size: 15px;
+            border-bottom: 1px solid #edf2f7;
+            padding-bottom: 4px;
+        }
+        .popup-info {
+            font-size: 13px;
+            margin: 4px 0;
+            color: #4a5568;
+        }
